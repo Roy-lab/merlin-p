@@ -23,7 +23,6 @@ class EvidenceManager : public EvidenceSource
 
 	private:
 		void loadData(int foldIndex, int foldCount);
-		void centerData(vector<double>& data, size_t sampleCount);
 
 		vector<double> trainData;
 		vector<double> testData;
