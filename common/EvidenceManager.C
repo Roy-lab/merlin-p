@@ -41,9 +41,6 @@ EvidenceManager::setupForFold(int foldIndex, int foldCount)
 
 	loadData(foldIndex, foldCount);
 
-	centerData(trainData, trainSampleCount);
-	centerData(testData, testSampleCount);
-
 	trainingSet = new EvidenceSet(trainData, trainSampleCount);
 	testSet = new EvidenceSet(testData, testSampleCount);
 }
@@ -149,25 +146,22 @@ EvidenceManager::loadData(int foldIndex, int foldCount)
 	}
 
 	inFile.close();
-}
 
-void
-EvidenceManager::centerData(vector<double>& data, size_t sampleCount)
-{
-	if (sampleCount == 0) {
+	if (trainSampleCount == 0) {
 		return;
 	}
 
-	size_t varCount = data.size() / sampleCount;
-
 	for (size_t i = 0; i < varCount; i++) {
 		double sampleSum = 0;
-		for(int j = 0; j < sampleCount; j++) {
-			sampleSum += data[i * sampleCount + j];
+		for(int j = 0; j < trainSampleCount; j++) {
+			sampleSum += trainData[i * trainSampleCount + j];
 		}
-		double mean = sampleSum / sampleCount;
-		for (size_t j = 0; j < sampleCount; j++) {
-			data[i * sampleCount + j] -= mean;
+		double mean = sampleSum / trainSampleCount;
+		for (size_t j = 0; j < trainSampleCount; j++) {
+			trainData[i * trainSampleCount + j] -= mean;
+		}
+		for (size_t j = 0; j < testSampleCount; j++) {
+			testData[i * testSampleCount + j] -= mean;
 		}
 	}
 }
